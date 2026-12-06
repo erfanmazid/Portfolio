@@ -2,6 +2,8 @@
 
 پورتفولیوی شخصی فارسی و راست‌چین با Next.js App Router، React، TypeScript و Tailwind CSS. برای اجرای محلی از Node.js 22 استفاده کنید.
 
+[نسخهٔ عمومی روی Vercel Hobby](https://portfolio-pied-nine-j82hd9p0qz.vercel.app/)
+
 ## اجرای محلی نسخهٔ فعلی
 
 ```bash
