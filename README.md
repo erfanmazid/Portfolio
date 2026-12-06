@@ -1,41 +1,27 @@
-# Portfolio
+# Portfolio | پورتفولیو عرفان مزیدآبادی
 
-🚀 **A minimal and modern portfolio built with Next.js 14 and deployed on GitHub Pages.**  
+پورتفولیوی شخصی فارسی و راست‌چین با Next.js App Router، React، TypeScript و Tailwind CSS. برای اجرای محلی از Node.js 22 استفاده کنید.
 
-This project is my personal portfolio to showcase my front-end development skills, projects, and experience.
-
-## 🌟 Features
-
-- **Built with Next.js 14** – Fast and optimized performance  
-- **Tailwind CSS** – Custom styling with utility-first approach  
-- **Responsive Design** – Fully adaptable to all screen sizes  
-- **GitHub Pages Deployment** – Hosted directly on GitHub Pages  
-
-## 🔧 Technologies Used
-
-- **Next.js 14.2.23**  
-- **React**  
-- **TypeScript**  
-- **Tailwind CSS**  
-- **Vite**  
-
-## 🚀 Live Demo  
-
-Check out the live version: [Portfolio on GitHub Pages](https://erfanmazid.github.io/Portfolio/)  
-
-## 📦 Installation & Setup  
-
-To run the project locally, follow these steps:  
+## اجرای محلی نسخهٔ فعلی
 
 ```bash
-# Clone the repository
 git clone https://github.com/erfanmazid/Portfolio.git
-
-# Navigate to the project directory
 cd Portfolio
-
-# Install dependencies
-npm install
-
-# Start the development server
+npm ci
 npm run dev
+```
+
+سایت را در [localhost:3000](http://localhost:3000) باز کنید. صفحهٔ معرفی و فرم تماس پیاده شده‌اند. صفحه‌های رزومه، نمونه‌کارها و وبلاگ هنوز در انتظار محتوا هستند.
+
+نسخهٔ پایه برای اجرای سروری Next.js روی Vercel پیکربندی شده است. برای بررسی محلی از `npm run lint` و `npm run build` استفاده کنید. اجرای Production پس از build با `npm run start` در دسترس است. [راهنمای استقرار](docs/DEPLOYMENT.md)
+
+## مستندات توسعه
+
+| سند | کاربرد |
+| --- | --- |
+| [برنامهٔ مرحله‌به‌مرحله توسعه](docs/ROADMAP.md) | ترتیب اجرا، وابستگی‌ها، تحویل‌ها و معیار پذیرش هر مرحله |
+| [طرح فنی و مدل محتوا](docs/ARCHITECTURE.md) | ساخت پنل، ذخیرهٔ محتوا و طراحی صفحهٔ جزئیات پروژه |
+| [راهنمای استقرار رایگان روی Vercel](docs/DEPLOYMENT.md) | آماده‌سازی کد، اتصال GitHub، راه‌اندازی Blob و انتشار |
+| [راهنمای مدیریت و معیارهای پذیرش](docs/ADMIN.md) | کار با پنل طراحی‌شده و بررسی کامل گردش انتشار |
+
+پنل مدیریت، ذخیره‌سازی Blob و انتشار روی Vercel در این مستندات به‌عنوان طرح پیاده‌سازی آمده‌اند.
