@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import PageFrame from "@/components/ui/frame";
-import { readPublicContent } from "@/lib/content/repository";
+import { getPublicSite } from "@/lib/content/public-site";
 import EmptyState from "../emptyState";
 
 export default async function PortfolioPageContent() {
-  const { projects } = await readPublicContent();
+  const { projects } = await getPublicSite();
   return (
     <PageFrame>
       <h1 className="text-2xl font-bold text-white">نمونه‌کارها</h1>

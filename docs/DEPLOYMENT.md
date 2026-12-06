@@ -45,6 +45,7 @@ npm run start
 | `AUTH_GITHUB_ID` | Client ID برنامهٔ OAuth |
 | `AUTH_GITHUB_SECRET` | Client Secret برنامهٔ OAuth |
 | `ADMIN_GITHUB_ID` | شناسهٔ عددی حساب مجاز GitHub، مستقل از Client ID |
+| `SITE_URL` | آدرس اصلی اختیاری برای canonical و sitemap. در صورت خالی بودن، دامنهٔ Production اعلام‌شده از سوی Vercel استفاده می‌شود. |
 
 در GitHub یک OAuth App بسازید. Homepage URL دامنهٔ Production و Authorization callback URL برابر `https://<project>.vercel.app/api/auth/callback/github` است. برای توسعهٔ محلی از OAuth App جدا با callback برابر `http://localhost:3000/api/auth/callback/github` استفاده کنید. متغیرهای محرمانه را در Vercel و برای توسعه در `.env.local` نگه دارید. برای Preview، توکن تولید و امکان نوشتن را فعال نکنید. بعد از هر تغییر در متغیرهای Vercel، Deploy تازه لازم است. [پیکربندی GitHub در Auth.js](https://authjs.dev/guides/configuring-github) · [متغیرهای Vercel](https://vercel.com/docs/environment-variables)
 

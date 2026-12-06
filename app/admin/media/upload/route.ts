@@ -10,15 +10,18 @@ export async function POST(request: Request) {
   }
   const length = Number(request.headers.get("content-length"));
   const type = request.headers.get("content-type") ?? "";
-  if (!length || length > 2 * 1024 * 1024 || !["image/png", "image/jpeg", "image/webp"].includes(type)) {
-    return Response.json({ error: "تصویر باید PNG، JPEG یا WebP و حداکثر ۲ مگابایت باشد." }, { status: 400 });
+  const kind = new URL(request.url).searchParams.get("kind") === "pdf" ? "pdf" : "image";
+  const pdf = kind === "pdf";
+  const supported = pdf ? type === "application/pdf" : ["image/png", "image/jpeg", "image/webp"].includes(type);
+  if (!length || length > (pdf ? 3 : 2) * 1024 * 1024 || !supported) {
+    return Response.json({ error: pdf ? "فایل رزومه باید PDF و حداکثر ۳ مگابایت باشد." : "تصویر باید PNG، JPEG یا WebP و حداکثر ۲ مگابایت باشد." }, { status: 400 });
   }
   try {
     const bytes = await request.arrayBuffer();
-    const id = await uploadMedia(new File([bytes], "upload", { type }), "image");
+    const id = await uploadMedia(new File([bytes], "upload", { type }), kind);
     return Response.json({ id });
   } catch (error) {
     console.error("Media upload failed", error);
-    return Response.json({ error: "تصویر ذخیره نشد. نوع فایل یا تنظیمات ذخیره‌سازی را بررسی کنید." }, { status: 400 });
+    return Response.json({ error: "فایل ذخیره نشد. نوع فایل یا تنظیمات ذخیره‌سازی را بررسی کنید." }, { status: 400 });
   }
 }

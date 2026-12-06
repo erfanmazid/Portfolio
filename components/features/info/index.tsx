@@ -4,7 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
-function InfoSection() {
+import type { SiteContent } from "@/lib/content/schema";
+
+function InfoSection({ profile }: { profile: SiteContent["profile"] }) {
   const [open, setOpen] = useState(false);
 
   function handelClick() {
@@ -17,8 +19,8 @@ function InfoSection() {
       <div className="w-full flex justify-start items-center gap-4 h-20 sm:h-32 xl:justify-center xl:flex-col xl:h-full xl:gap-5">
         <div className="flex justify-center items-center bg-light-gray w-20 h-20 rounded-3xl shadow-lg shadow-white/10 sm:w-32 sm:h-32">
           <Image
-            src="/profile.png"
-            alt="profile"
+            src={profile.avatar ? `/media/${profile.avatar.id}/` : "/profile.png"}
+            alt={profile.avatar?.alt || profile.name}
             width={45}
             height={80}
             className="sm:w-16"
@@ -26,11 +28,11 @@ function InfoSection() {
         </div>
         <div className="flex flex-col justify-evenly items-center h-full xl:gap-5">
           <h2 className="text-white text-xl font-bold sm:text-2xl">
-            عرفان مزیدآبادی
+            {profile.name}
           </h2>
           <div className=" bg-light-gray px-2 py-1 rounded-lg flex items-center justify-center self-start">
             <p className="text-white font-semibold text-[11px] mt-1 sm:text-base">
-              Front End Developer
+              {profile.role}
             </p>
           </div>
         </div>
@@ -71,14 +73,14 @@ function InfoSection() {
             <div className="flex flex-col gap-1 text-[12px] sm:text-sm">
               <p className="text-gray-500 font-semibold">ایمیل</p>
               <Link
-                href={"mailto:erfanmazidm@gmail.com"}
+                href={"mailto:" + profile.email}
                 className="text-white"
               >
-                erfanmazidm@gmail.com
+                {profile.email}
               </Link>
             </div>
           </li>
-          <li className="flex justify-start items-center gap-3">
+          {profile.phone && <li className="flex justify-start items-center gap-3">
             <div className="flex items-center justify-center w-[30px] h-[30px] bg-light-gray rounded-md shadow-md shadow-white/10 sm:w-12 sm:h-12">
               <Image
                 src="/icon/smartphone.png"
@@ -90,11 +92,11 @@ function InfoSection() {
             </div>
             <div className="flex flex-col gap-1 text-[12px] sm:text-sm">
               <p className="text-gray-500 font-semibold">شماره تماس</p>
-              <Link href={"tel:09354687677"} className="text-white">
-                09354687677
+              <Link href={"tel:" + profile.phone} className="text-white">
+                {profile.phone}
               </Link>
             </div>
-          </li>
+          </li>}
           <li className="flex justify-start items-center gap-3">
             <div className="flex items-center justify-center w-[30px] h-[30px] bg-light-gray rounded-md shadow-md shadow-white/10 sm:w-12 sm:h-12">
               <Image
@@ -107,14 +109,15 @@ function InfoSection() {
             </div>
             <div className="flex flex-col gap-1 text-[12px] sm:text-sm">
               <p className="text-gray-500 font-semibold">موقعیت مکانی</p>
-              <p className="text-white">ایران - تهران</p>
+              <p className="text-white">{profile.location}</p>
             </div>
           </li>
         </ul>
         <div className="flex gap-3 xl:mt-5 xl:items-center xl:justify-center">
-          <Link
-            href={"https://www.linkedin.com/in/erfanmazidabadi/"}
+          {profile.linkedinUrl && <Link
+            href={profile.linkedinUrl}
             target="_blank"
+            rel="noopener noreferrer"
           >
             <Image
               src="/icon/linkedin.svg"
@@ -123,8 +126,8 @@ function InfoSection() {
               height={20}
               className="sm:w-7 sm:h-7"
             />
-          </Link>
-          <Link href={"https://github.com/erfanmazid"} target="_blank">
+          </Link>}
+          {profile.githubUrl && <Link href={profile.githubUrl} target="_blank" rel="noopener noreferrer">
             <Image
               src="/icon/github.svg"
               alt="github"
@@ -132,7 +135,7 @@ function InfoSection() {
               height={20}
               className="sm:w-7 sm:h-7"
             />
-          </Link>
+          </Link>}
         </div>
       </div>
     </aside>

@@ -13,6 +13,7 @@ export default async function ProtectedLayout({ children }: { children: React.Re
         <nav aria-label="مدیریت" className="flex flex-wrap gap-4">
           <Link className="font-bold text-white" href="/admin/">مدیریت پورتفولیو</Link>
           <Link className="text-gray-300 underline" href="/admin/projects/">پروژه‌ها</Link>
+          <Link className="text-gray-300 underline" href="/admin/content/">محتوای سایت</Link>
           <Link className="text-gray-300 underline" href="/">نمایش سایت</Link>
         </nav>
         <form action={logout}><button className="text-orenge-yellow">خروج</button></form>
