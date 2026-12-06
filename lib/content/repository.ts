@@ -69,7 +69,7 @@ function writeVersion(current: z.infer<typeof contentSchema>, previous: Awaited<
 }
 
 export async function exportContent() {
-  return JSON.stringify((await readContent()).content, null, 2);
+  return JSON.stringify((await readContent()).content);
 }
 
 export async function restoreContent(json: string, expected: string | null) {
