@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import Navbar from "@/components/features/navbar";
-import InfoSection from "@/components/features/info";
 import { Toaster } from "react-hot-toast";
 
 const iranSans = localFont({
@@ -31,11 +29,7 @@ export default function RootLayout({
         className={`font-iranSans ${iranSans.variable} h-screen antialiased bg-smoky-black p-5 `}
       >
         <Toaster position="top-center" />
-        <Navbar />
-        <div className="xl:flex xl:justify-center xl:items-start xl:p-6 xl:gap-7">
-          <InfoSection />
-          <main className="mb-24 min-w-0 w-full max-w-[900px] mx-auto xl:mx-0 xl:mb-0">{children}</main>
-        </div>
+        {children}
       </body>
     </html>
   );
