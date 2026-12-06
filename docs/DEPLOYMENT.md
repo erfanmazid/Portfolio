@@ -36,18 +36,18 @@ npm run start
 
 ## ۳. Blob و متغیرهای محیطی
 
-در Storage یک Vercel Blob با دسترسی Private بسازید و آن را به پروژه برای محیط Production متصل کنید. برای توسعه و آزمایش نوشتن، از داده و فضای ذخیرهٔ جداگانه یا آداپتور محلی استفاده کنید. پس از ساخت، اتصال و وجود توکن را در Project Settings بررسی کنید. [Vercel Blob](https://vercel.com/docs/vercel-blob)
+در Storage یک Vercel Blob با دسترسی Private بسازید و آن را به پروژه برای محیط Production متصل کنید. برای توسعه و آزمایش نوشتن، از داده و فضای ذخیرهٔ جداگانه یا آداپتور محلی استفاده کنید. پس از ساخت، اتصال و وجود `BLOB_STORE_ID` را در Project Settings بررسی کنید. [Vercel Blob](https://vercel.com/docs/vercel-blob)
 
 | متغیر پیشنهادی برای پیاده‌سازی | مقدار و کاربرد |
 | --- | --- |
-| `BLOB_READ_WRITE_TOKEN` | توکن سمت سرور که با اتصال Blob به پروژه تنظیم می‌شود |
+| `BLOB_STORE_ID` | شناسهٔ فضای خصوصی که هنگام اتصال به Production تنظیم می‌شود. SDK از OIDC پروژه استفاده می‌کند. |
 | `AUTH_SECRET` | مقدار تصادفی مستقل و محرمانه برای نشست |
 | `AUTH_GITHUB_ID` | Client ID برنامهٔ OAuth |
 | `AUTH_GITHUB_SECRET` | Client Secret برنامهٔ OAuth |
 | `ADMIN_GITHUB_ID` | شناسهٔ عددی حساب مجاز GitHub، مستقل از Client ID |
 | `SITE_URL` | آدرس اصلی اختیاری برای canonical و sitemap. در صورت خالی بودن، دامنهٔ Production اعلام‌شده از سوی Vercel استفاده می‌شود. |
 
-در GitHub یک OAuth App بسازید. Homepage URL دامنهٔ Production و Authorization callback URL برابر `https://<project>.vercel.app/api/auth/callback/github` است. برای توسعهٔ محلی از OAuth App جدا با callback برابر `http://localhost:3000/api/auth/callback/github` استفاده کنید. متغیرهای محرمانه را در Vercel و برای توسعه در `.env.local` نگه دارید. برای Preview، توکن تولید و امکان نوشتن را فعال نکنید. بعد از هر تغییر در متغیرهای Vercel، Deploy تازه لازم است. [پیکربندی GitHub در Auth.js](https://authjs.dev/guides/configuring-github) · [متغیرهای Vercel](https://vercel.com/docs/environment-variables)
+در GitHub یک OAuth App بسازید. Homepage URL دامنهٔ Production و Authorization callback URL برابر `https://<project>.vercel.app/api/auth/callback/github` است. برای توسعهٔ محلی از OAuth App جدا با callback برابر `http://localhost:3000/api/auth/callback/github` استفاده کنید. متغیرهای محرمانه را در Vercel و برای توسعه در `.env.local` نگه دارید. اتصال فضای Production و امکان نوشتن را برای Preview فعال نکنید. بعد از هر تغییر در متغیرهای Vercel، Deploy تازه لازم است. [پیکربندی GitHub در Auth.js](https://authjs.dev/guides/configuring-github) · [متغیرهای Vercel](https://vercel.com/docs/environment-variables)
 
 ## ۴. انتشار و نگهداری
 

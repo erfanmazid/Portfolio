@@ -18,8 +18,9 @@ export class ContentConflictError extends Error {
 
 function blobOptions() {
   const token = process.env.BLOB_READ_WRITE_TOKEN;
-  if (!token) throw new Error("BLOB_READ_WRITE_TOKEN is required for production storage");
-  return { access: "private" as const, token };
+  const storeId = process.env.BLOB_STORE_ID;
+  if (!storeId && !token) throw new Error("Connect a private Vercel Blob store for production storage");
+  return { access: "private" as const, ...(storeId ? { storeId } : { token }) };
 }
 
 function ensureWritable() {
