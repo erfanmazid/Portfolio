@@ -1,15 +1,21 @@
-import { forwardRef } from "react";
+import { forwardRef, useId } from "react";
 import { InputProps } from "./type";
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ className, label, error, type, ...props }, ref) => {
+  ({ className, label, error, type, id, ...props }, ref) => {
+    const generatedId = useId();
+    const inputId = id ?? generatedId;
+    const errorId = error ? inputId + "-error" : undefined;
     return (
       <div className="flex flex-col w-full gap-1">
         {label && (
-          <label className="mb-1 text-sm font-medium text-white">{label}</label>
+          <label htmlFor={inputId} className="mb-1 text-sm font-medium text-white">{label}</label>
         )}
         <input
           ref={ref}
+          id={inputId}
+          aria-invalid={Boolean(error)}
+          aria-describedby={errorId}
           type={type}
           className={`w-full px-3 py-2 border rounded-lg bg-transparent outline-none transition-all ${
             error
@@ -18,7 +24,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           } ${className}`}
           {...props}
         />
-        {error && <p className="text-red-500 text-xs mt-1">{error}</p>}
+        {error && <p id={errorId} className="text-red-500 text-xs mt-1">{error}</p>}
       </div>
     );
   }

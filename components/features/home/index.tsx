@@ -2,9 +2,8 @@ import Image from "next/image";
 import WebNavbar from "../navbar/navbarWeb";
 
 function HomeContent() {
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
   return (
-    <div className="w-full flex flex-col p-5 bg-light-black rounded-3xl border-light-gray border-2 relative transition-all duration-300 mt-5 mx-auto md:max-w-[700px] lg:max-w-[900px] xl:mt-0">
+    <div className="w-full flex flex-col p-5 bg-light-black rounded-3xl border-light-gray border-2 relative transition-all duration-300 mt-5 mx-auto md:max-w-[700px] lg:max-w-[900px] lg:pt-20 xl:mt-0">
       <WebNavbar />
       <div className="w-full flex flex-col gap-6">
         <div className="flex flex-col gap-5">
@@ -30,7 +29,7 @@ function HomeContent() {
           <div className="w-full flex flex-col gap-5 lg:grid lg:grid-cols-2">
             <div className="w-full flex flex-col gap-1 items-center justify-center p-5 bg-dark-black rounded-lg shadow-xl shadow-stone-950 md:flex-row md:gap-5 md:justify-start">
               <Image
-                src={`${basePath}/icon/coding.png`}
+                src="/icon/coding.png"
                 alt="coding"
                 width={40}
                 height={40}
@@ -46,7 +45,7 @@ function HomeContent() {
             </div>
             <div className="w-full flex flex-col gap-1 items-center justify-center p-5 bg-dark-black rounded-lg shadow-xl shadow-stone-950 md:flex-row md:gap-5 md:justify-start">
               <Image
-                src={`${basePath}/icon/ui.png`}
+                src="/icon/ui.png"
                 alt="ui/ux"
                 width={40}
                 height={40}
@@ -63,7 +62,7 @@ function HomeContent() {
             </div>
             <div className="w-full flex flex-col gap-1 items-center justify-center p-5 bg-dark-black rounded-lg shadow-xl shadow-stone-950 md:flex-row md:gap-5 md:justify-start">
               <Image
-                src={`${basePath}/icon/web-page.png`}
+                src="/icon/web-page.png"
                 alt="profile"
                 width={40}
                 height={40}
@@ -84,7 +83,7 @@ function HomeContent() {
           <ul className="flex gap-6 overflow-x-auto scrollbar-hide pb-3 px-1">
             <li className="flex items-center justify-center h-36 w-36 bg-dark-black shadow-md shadow-stone-950 flex-shrink-0 rounded-lg p-5 md:w-40 md:h-40 lg:w-44 lg:h-44">
               <Image
-                src={`${basePath}/icon/html.svg`}
+                src="/icon/html.svg"
                 alt="html"
                 width={120}
                 height={120}
@@ -93,7 +92,7 @@ function HomeContent() {
             </li>
             <li className="flex items-center justify-center h-36 w-36 bg-dark-black shadow-md shadow-stone-950 flex-shrink-0 rounded-lg p-5 md:w-40 md:h-40 lg:w-44 lg:h-44">
               <Image
-                src={`${basePath}/icon/css.svg`}
+                src="/icon/css.svg"
                 alt="css"
                 width={120}
                 height={120}
@@ -102,7 +101,7 @@ function HomeContent() {
             </li>
             <li className="flex items-center justify-center h-36 w-36 bg-dark-black shadow-md shadow-stone-950 flex-shrink-0 rounded-lg p-5 md:w-40 md:h-40 lg:w-44 lg:h-44">
               <Image
-                src={`${basePath}/icon/js.svg`}
+                src="/icon/js.svg"
                 alt="js"
                 width={120}
                 height={120}
@@ -111,7 +110,7 @@ function HomeContent() {
             </li>
             <li className="flex items-center justify-center h-36 w-36 bg-dark-black shadow-md shadow-stone-950 flex-shrink-0 rounded-lg p-5 md:w-40 md:h-40 lg:w-44 lg:h-44">
               <Image
-                src={`${basePath}/icon/ts.svg`}
+                src="/icon/ts.svg"
                 alt="ts"
                 width={120}
                 height={120}
@@ -120,7 +119,7 @@ function HomeContent() {
             </li>
             <li className="flex items-center justify-center h-36 w-36 bg-dark-black shadow-md shadow-stone-950 flex-shrink-0 rounded-lg p-5 md:w-40 md:h-40 lg:w-44 lg:h-44">
               <Image
-                src={`${basePath}/icon/react.svg`}
+                src="/icon/react.svg"
                 alt="react"
                 width={120}
                 height={120}
@@ -129,7 +128,7 @@ function HomeContent() {
             </li>
             <li className="flex items-center justify-center h-36 w-36 bg-dark-black shadow-md shadow-stone-950 flex-shrink-0 rounded-lg p-5 md:w-40 md:h-40 lg:w-44 lg:h-44">
               <Image
-                src={`${basePath}/icon/nextjs.svg`}
+                src="/icon/nextjs.svg"
                 alt="nextjs"
                 width={120}
                 height={120}
@@ -138,7 +137,7 @@ function HomeContent() {
             </li>
             <li className="flex items-center justify-center h-36 w-36 bg-dark-black shadow-md shadow-stone-950 flex-shrink-0 rounded-lg p-7 md:w-40 md:h-40 lg:w-44 lg:h-44">
               <Image
-                src={`${basePath}/icon/postman.svg`}
+                src="/icon/postman.svg"
                 alt="postman"
                 width={120}
                 height={120}
@@ -147,7 +146,7 @@ function HomeContent() {
             </li>
             <li className="flex items-center justify-center h-36 w-36 bg-dark-black shadow-md shadow-stone-950 flex-shrink-0 rounded-lg p-7 md:w-40 md:h-40 lg:w-44 lg:h-44">
               <Image
-                src={`${basePath}/icon/figma.svg`}
+                src="/icon/figma.svg"
                 alt="figma"
                 width={120}
                 height={120}

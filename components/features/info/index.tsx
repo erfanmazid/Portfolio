@@ -11,14 +11,13 @@ function InfoSection() {
     setOpen((prev) => !prev);
   }
 
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
   return (
     <aside className="w-full flex flex-col p-5 bg-light-black rounded-3xl border-light-gray border-2 relative transition-all duration-300 mx-auto md:max-w-[700px] md:mt-10 lg:max-w-[900px] xl:max-w-72 xl:mx-0 xl:self-start xl:gap-7 xl:mt-0">
       <div className="w-full flex justify-start items-center gap-4 h-20 sm:h-32 xl:justify-center xl:flex-col xl:h-full xl:gap-5">
         <div className="flex justify-center items-center bg-light-gray w-20 h-20 rounded-3xl shadow-lg shadow-white/10 sm:w-32 sm:h-32">
           <Image
-            src={`${basePath}/profile.png`}
+            src="/profile.png"
             alt="profile"
             width={45}
             height={80}
@@ -41,7 +40,7 @@ function InfoSection() {
         onClick={handelClick}
       >
         <Image
-          src={`${basePath}/icon/arrow.svg`}
+          src="/icon/arrow.svg"
           alt="arrow"
           width={11}
           height={11}
@@ -62,7 +61,7 @@ function InfoSection() {
           <li className="flex justify-start items-center gap-3">
             <div className="flex items-center justify-center w-[30px] h-[30px] bg-light-gray rounded-md shadow-md shadow-white/10 sm:w-12 sm:h-12">
               <Image
-                src={`${basePath}/icon/mail.png`}
+                src="/icon/mail.png"
                 alt="mail"
                 width={16}
                 height={16}
@@ -82,7 +81,7 @@ function InfoSection() {
           <li className="flex justify-start items-center gap-3">
             <div className="flex items-center justify-center w-[30px] h-[30px] bg-light-gray rounded-md shadow-md shadow-white/10 sm:w-12 sm:h-12">
               <Image
-                src={`${basePath}/icon/smartphone.png`}
+                src="/icon/smartphone.png"
                 alt="smartphone"
                 width={16}
                 height={16}
@@ -99,7 +98,7 @@ function InfoSection() {
           <li className="flex justify-start items-center gap-3">
             <div className="flex items-center justify-center w-[30px] h-[30px] bg-light-gray rounded-md shadow-md shadow-white/10 sm:w-12 sm:h-12">
               <Image
-                src={`${basePath}/icon/location.png`}
+                src="/icon/location.png"
                 alt="location"
                 width={16}
                 height={16}
@@ -118,7 +117,7 @@ function InfoSection() {
             target="_blank"
           >
             <Image
-              src={`${basePath}/icon/linkedin.svg`}
+              src="/icon/linkedin.svg"
               alt="linkedin"
               width={20}
               height={20}
@@ -127,7 +126,7 @@ function InfoSection() {
           </Link>
           <Link href={"https://github.com/erfanmazid"} target="_blank">
             <Image
-              src={`${basePath}/icon/github.svg`}
+              src="/icon/github.svg"
               alt="github"
               width={20}
               height={20}

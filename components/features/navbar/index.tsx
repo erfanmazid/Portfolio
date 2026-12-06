@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 
 function Navbar() {
   const pathname = usePathname();
-  console.log(pathname);
 
   return (
     <div className="fixed bottom-0 left-0 right-0 bg-[#2a2a2cBF]/75 h-16 border-2 border-light-gray rounded-t-3xl z-50 backdrop-blur-md shadow-lg lg:hidden">

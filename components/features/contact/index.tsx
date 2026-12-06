@@ -8,6 +8,8 @@ import Button from "@/components/ui/button/Button";
 import toast from "react-hot-toast";
 import { useState } from "react";
 
+const contactEndpoint = "https://formspree.io/f/mrbpgwwg";
+
 const formSchema = z.object({
   email: z.string().email("لطفاً یک ایمیل معتبر وارد کنید."),
   fullname: z.string().min(3, "نام و نام خانوادگی باید حداقل شامل ۳ حرف باشد."),
@@ -37,7 +39,7 @@ function ContactPageContent() {
   async function onSubmit(values: FormValues) {
     setIsSubmitting(true);
     try {
-      const response = await fetch("https://formspree.io/f/mrbpgwwg", {
+      const response = await fetch(contactEndpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -60,14 +62,15 @@ function ContactPageContent() {
   }
 
   return (
-    <div className="w-full flex flex-col p-5 bg-light-black rounded-3xl border-light-gray border-2 relative transition-all duration-300 mt-5 mx-auto md:max-w-[700px] lg:min-w-[900px] xl:mt-0">
+    <div className="w-full flex flex-col p-5 bg-light-black rounded-3xl border-light-gray border-2 relative transition-all duration-300 mt-5 mx-auto md:max-w-[700px] lg:max-w-[900px] lg:pt-20 xl:mt-0">
       <WebNavbar />
       <div className="w-full flex flex-col gap-6">
         <div className="flex flex-col gap-5">
           <h2 className="text-white text-lg font-bold sm:text-2xl">فرم تماس</h2>
           <form
             className="w-full flex flex-col gap-5"
-            action={"https://formspree.io/f/mrbpgwwg"}
+            action={contactEndpoint}
+            method="post"
             onSubmit={handleSubmit(onSubmit)}
           >
             <div className="flex flex-col w-full gap-5 md:grid md:grid-cols-2 ">
@@ -80,7 +83,7 @@ function ContactPageContent() {
               />
               <Input
                 label="ایمیل :"
-                type="text"
+                type="email"
                 error={errors.email?.message?.toString()}
                 {...register("email")}
                 className="border-gray-300 text-white"
@@ -94,10 +97,11 @@ function ContactPageContent() {
               className="border-gray-300 text-white"
             />
             <div className="flex flex-col w-full gap-1">
-              <label className="mb-1 text-sm font-medium text-white">
+              <label htmlFor="contact-message" className="mb-1 text-sm font-medium text-white">
                 پیام :
               </label>
               <textarea
+                id="contact-message"
                 className={`w-full px-3 py-2 border rounded-lg bg-transparent outline-none transition-all border-gray-300 text-white  ${
                   errors.message
                     ? "border-red-500 focus:ring focus:ring-red-300"
